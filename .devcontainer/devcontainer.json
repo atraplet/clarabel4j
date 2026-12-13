@@ -13,7 +13,6 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "georgewfraser.vscode-javac",
         "github.vscode-pull-request-github",
         "josevseb.google-java-format-for-vs-code",
         "mkhl.shfmt",
@@ -27,8 +26,7 @@
         "vscjava.vscode-java-dependency",
         "vscjava.vscode-java-pack",
         "vscjava.vscode-java-test",
-        "vscjava.vscode-maven",
-        "walkme.java-extension-pack"
+        "vscjava.vscode-maven"
       ]
     }
   }
