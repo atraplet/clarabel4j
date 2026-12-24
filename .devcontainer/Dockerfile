@@ -5,3 +5,5 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 USER vscode
+
+RUN printf '\n%s\n' 'export MAVEN_REPOSITORY="$HOME/.m2/repository"' >> /home/vscode/.bashrc
