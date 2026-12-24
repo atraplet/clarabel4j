@@ -7,7 +7,14 @@ RUN apt-get update \
 
 USER vscode
 
+RUN archive="$(mktemp)" \
+    && curl -fsSL 'https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz' -o "$archive" \
+    && mkdir -p /home/vscode/jextract \
+    && tar -xzf "$archive" --strip-components=1 -C /home/vscode/jextract \
+    && rm "$archive"
+
 RUN printf '\n%s\n' \
     'export MAVEN_REPOSITORY="$HOME/.m2/repository"' \
-    'export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu"' \
+    'export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"' \
+    'export PATH="$HOME/jextract/bin:$PATH"' \
     >> /home/vscode/.bashrc
