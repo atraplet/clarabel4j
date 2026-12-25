@@ -15,6 +15,6 @@ RUN archive="$(mktemp)" \
 
 RUN printf '\n%s\n' \
     'export MAVEN_REPOSITORY="$HOME/.m2/repository"' \
-    'export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH"' \
+    'export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu"' \
     'export PATH="$HOME/jextract/bin:$PATH"' \
     >> /home/vscode/.bashrc
