@@ -7,6 +7,9 @@ RUN apt-get update \
 
 USER vscode
 
+RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh \
+    && codex --version
+
 RUN archive="$(mktemp)" \
     && curl -fsSL 'https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz' -o "$archive" \
     && mkdir -p /home/vscode/jextract \
@@ -22,5 +25,5 @@ RUN archive="$(mktemp)" \
 RUN printf '\n%s\n' \
     'export MAVEN_REPOSITORY="$HOME/.m2/repository"' \
     'export LD_LIBRARY_PATH="/usr/lib/x86_64-linux-gnu"' \
-    'export PATH="$HOME/jextract/bin:$HOME/async-profiler/bin:$PATH"' \
+    'export PATH="$HOME/.local/bin:$HOME/jextract/bin:$HOME/async-profiler/bin:$PATH"' \
     >> /home/vscode/.bashrc
