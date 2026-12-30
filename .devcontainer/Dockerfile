@@ -7,8 +7,7 @@ RUN apt-get update \
 
 USER vscode
 
-RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh \
-    && codex --version
+RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh
 
 RUN archive="$(mktemp)" \
     && curl -fsSL 'https://download.java.net/java/early_access/jextract/25/2/openjdk-25-jextract+2-4_linux-x64_bin.tar.gz' -o "$archive" \
